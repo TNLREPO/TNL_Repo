@@ -1073,7 +1073,7 @@ tableextension 50010 "Sales Header Ext" extends "Sales Header"
             trigger OnValidate()
             begin
 
-                //TESTFIELD("Logistics Send to", USERID);
+                TESTFIELD("Logistics Send to", USERID);
                 "Logistics Approved Time" := 0DT;
 
                 //"HOD Marketing Signature" := UserSetup.Signature; //why? which UserSetup?
@@ -1376,7 +1376,7 @@ tableextension 50010 "Sales Header Ext" extends "Sales Header"
         {
             DataClassification = ToBeClassified;
         }
-        
+
     }
 
     var
