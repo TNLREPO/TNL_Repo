@@ -1,8 +1,18 @@
+#pragma warning disable AL0915
 tableextension 50008 "Item Ext" extends Item
+#pragma warning restore AL0915
 {
     fields
     {
 
+        modify("Inventory Posting Group")
+        {
+            trigger OnAfterValidate()
+            begin
+                if "Inventory Posting Group" = 'BNP' then
+                    Blocked := true;
+            end;
+        }
 
         modify("Price/Profit Calculation")
         {
@@ -37,14 +47,7 @@ tableextension 50008 "Item Ext" extends Item
                                                                         "Remaining Quantity" = FILTER(> 0)));
 
         }
-        field(50002; "Item Count"; Integer)
-        {
-            FieldClass = FlowField;
-            CalcFormula = Count(Item WHERE("Inventory Posting Group" = FIELD("Inventory Posting Grp Filter"),
-                                            Inventory = FIELD("Inv Quantity Filter")));
-            Editable = false;
 
-        }
         field(50003; "Inv Quantity Filter"; Decimal)
         {
             FieldClass = FlowFilter;
@@ -226,42 +229,6 @@ tableextension 50008 "Item Ext" extends Item
             begin
                 VALIDATE("Unit Cost");
                 VALIDATE("Unit Price");
-
-
-                /*
-                IF CONFIRM('Do you want to change salesprice',TRUE) THEN
-                VALIDATE("Unit Price",Salesfactor*"Foreign cur. price");
-                
-                IF CONFIRM('Do you want to change costprice',TRUE) THEN
-                BEGIN
-                {
-                  Currec.GET("Currency Code");
-                  Exchraterec.SETRANGE("Currency Code",Currec.Code);
-                  IF Exchraterec.FIND('+') THEN;
-                
-                  "Unit Cost":=(("Foreign cur. price"*Exchraterec."Exchange Rate Amount")/100)*CostFactor;
-                }
-                  VALIDATE("Unit Cost",CostFactor*"Foreign cur. price");
-                END;
-                */
-
-                /*
-                 IF LogRec.FIND('+') THEN
-                 LogRec."Consecutive No.":=LogRec."Consecutive No."+1000 ELSE LogRec."Consecutive No.":=1000;
-                 LogRec."User ID":=USERID;
-                 LogRec.Date:=TODAY;
-                 LogRec.Time:=TIME;
-                 LogRec.ID:="No.";
-                 LogRec."Acc. Diagr. Cons. No":=0;
-                 LogRec."Create/change/delete":=1;
-                 LogRec.FieldName:='Foreign Currency Price';
-                 LogRec."Old Value":=FORMAT(xRec."Foreign cur. price");
-                 LogRec."New Value":=FORMAT("Foreign cur. price");
-                 LogRec."Delete: Text":='';
-                 LogRec."Delete: Summing up":='';
-                 LogRec.Tabletype:=5;
-                 LogRec.INSERT;
-                */
 
             end;
         }
@@ -929,7 +896,7 @@ tableextension 50008 "Item Ext" extends Item
                 END;
             end;
         }
-        field(70121; "Sales (Qty.)(6mths)"; Decimal)
+        /* field(70121; "Sales (Qty.)(6mths)"; Decimal)
         {
             CalcFormula = - Sum("Value Entry"."Invoiced Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
                                                                         "Item No." = FIELD("No."),
@@ -944,36 +911,28 @@ tableextension 50008 "Item Ext" extends Item
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
-        }
+        } */
         field(70122; BNPA; Decimal)
         {
             CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
                                                                    "Assign-to No." = FILTER('BNPA')));
             FieldClass = FlowField;
+
         }
         field(70123; BNPB; Decimal)
         {
             CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
                                                                     "Assign-to No." = FILTER('BNPB')));
             FieldClass = FlowField;
+
         }
-        field(70134; DealerA; Decimal)
-        {
-            CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
-                                                                    "Assign-to No." = FILTER('A'), "Ending Date" = FILTER(0D)));
-            FieldClass = FlowField;
-        }
-        field(70135; DealerB; Decimal)
-        {
-            CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
-                                                                    "Assign-to No." = FILTER('B'), "Ending Date" = FILTER(0D)));
-            FieldClass = FlowField;
-        }
+
         field(70124; BNPC; Decimal)
         {
             CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
                                                                     "Assign-to No." = FILTER('BNPC')));
             FieldClass = FlowField;
+
         }
         field(70125; Allocated; Boolean)
         {
@@ -1003,17 +962,19 @@ tableextension 50008 "Item Ext" extends Item
                                                                   "Location Code" = FILTER('123ORE|129IKO|113LEK|CONSIGNMEN|EXIBITION')));
             FieldClass = FlowField;
         }
-        field(70129; Cubage; Decimal)
-        {
-            CalcFormula = Sum("Item Unit of Measure".Cubage WHERE("Item No." = FIELD("No.")));
-            FieldClass = FlowField;
-        }
+        /*     field(70129; Cubage; Decimal)
+            {
+                CalcFormula = Sum("Item Unit of Measure".Cubage WHERE("Item No." = FIELD("No.")));
+                FieldClass = FlowField;
+            }
+             */
         field(70130; TGMO; Decimal)
         {
             /* CalcFormula = Lookup("Sales Price"."Unit Price" WHERE ("Item No."=FIELD("No."),
                                                                    "Sales Code"=FILTER(TGMO)));
             FieldClass = FlowField; */
         }
+
         field(70131; Grade; Code[10])
         {
             DataClassification = ToBeClassified;
@@ -1034,6 +995,53 @@ tableextension 50008 "Item Ext" extends Item
         {
             DataClassification = ToBeClassified;
         }
+        field(70134; DealerA; Decimal)
+        {
+            CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
+                                                                    "Assign-to No." = FILTER('A'), "Ending Date" = FILTER(0D)));
+            FieldClass = FlowField;
+        }
+        field(70135; DealerB; Decimal)
+        {
+            CalcFormula = Lookup("Price List Line"."Unit Price" WHERE("Product No." = FIELD("No."),
+                                                                    "Assign-to No." = FILTER('B'), "Ending Date" = FILTER(0D)));
+            FieldClass = FlowField;
+        }
+
+        field(70136; Approved; Boolean)
+        {
+            DataClassification = ToBeClassified;
+            trigger OnValidate()
+            var
+                UserSetup: Record "User Setup";
+            begin
+                UserSetup.Get(UserId);
+                if not UserSetup."Parts Approval" then
+                    Error('You do not have permission to approve!');
+
+                if Approved then begin
+                    "Approved By" := UserId;
+                    "Approved Date" := Today;
+                    Blocked := false;
+                    Modify()
+                end else begin
+                    "Approved By" := '';
+                    Blocked := true;
+                    Modify();
+                end;
+            end;
+        }
+        field(70137; "Approved By"; Code[50])
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(70138; "Approved Date"; Date)
+        {
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+
 
 
     }

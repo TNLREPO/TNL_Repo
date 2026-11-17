@@ -116,4 +116,27 @@ pageextension 60007 "Item List Ext" extends "Item List"
         }
 
     }
+
+    actions
+    {
+        addlast(Processing)
+        {
+            action(BlockUnapprovedBNPItems)
+            {
+                ApplicationArea = All;
+                Caption = 'Block Unapproved BNP Items';
+                ToolTip = 'Block all items with Inventory Posting Group BNP that are not approved.';
+
+                trigger OnAction()
+                var
+                    BlockUnapprovedBNPItems: Codeunit "Block Unapproved BNP Items";
+                begin
+                    if Confirm('Block all items with Inventory Posting Group BNP that are not approved?', false) then begin
+                        BlockUnapprovedBNPItems.BlockUnapprovedBNPItems();
+                        CurrPage.Update(false);
+                    end;
+                end;
+            }
+        }
+    }
 }

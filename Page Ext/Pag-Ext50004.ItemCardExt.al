@@ -3,6 +3,11 @@ pageextension 50004 "Item Card Ext" extends "Item Card"
 
     layout
     {
+        modify(Blocked)
+        {
+            Editable = false;
+        }
+
         modify("Unit Cost")
         {
             Caption = 'Landing Cost (AVG)';
@@ -156,6 +161,39 @@ pageextension 50004 "Item Card Ext" extends "Item Card"
                     ApplicationArea = Basic, Suite;
                 }
                 field(Engine; Rec.Engine)
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+            }
+            group(BodynPaint)
+            {
+                Caption = 'Body and Paints';
+
+                field("BNP Grouping"; Rec."BNP Grouping")
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+                field(BNPA; Rec.BNPA)
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+                field(BNPB; Rec.BNPB)
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+                field("BNPC"; Rec."BNPC")
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+                field(Approved; Rec.Approved)
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+                field("Approved By"; Rec."Approved By")
+                {
+                    ApplicationArea = Basic, Suite;
+                }
+                field("Approved Date"; Rec."Approved Date")
                 {
                     ApplicationArea = Basic, Suite;
                 }
