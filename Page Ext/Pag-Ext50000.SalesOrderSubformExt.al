@@ -41,6 +41,18 @@ pageextension 50000 "Sales Order Subform Ext" extends "Sales Order Subform"
                 Visible = true;
             }
         }
+        addbefore(Type)
+        {
+
+            field("Profit %"; Rec."Profit %")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Caption = 'Profit %';
+                DecimalPlaces = 0 : 1;
+            }
+        }
+
 
 
     }

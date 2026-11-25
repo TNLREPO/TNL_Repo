@@ -207,6 +207,21 @@ tableextension 50011 "Sales Line Ext" extends "Sales Line"
                 end
             end;
         }
+        modify(Quantity)
+        {
+            trigger OnAfterValidate()
+            begin
+                CalculateProfitPercentage();
+            end;
+        }
+        field(60116; "Profit%"; Decimal)
+        {
+            Caption = 'Profit %';
+            DecimalPlaces = 0 : 1;
+            Editable = false;
+
+        }
+
 
 
     }
@@ -238,4 +253,16 @@ tableextension 50011 "Sales Line Ext" extends "Sales Line"
         VRIError: Label 'You are picking from a VRI Location!';
         MonitorError: Label 'You are not allowed to sell from this Location. Please Contact your Superior for Authorization!';
 
+    local procedure CalculateProfitPercentage()
+    var
+        TotalLineCost: Decimal;
+    begin
+        if "Line Amount" <> 0 then begin
+            TotalLineCost := "Unit Cost (LCY)" * Quantity;
+
+            "Profit %" :=
+                (("Line Amount" - TotalLineCost) / "Line Amount") * 100;
+        end else
+            "Profit %" := 0;
+    end;
 }
