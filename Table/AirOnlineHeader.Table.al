@@ -584,7 +584,7 @@
                         "Supplier Name" := "Supplier's Name";
                         "Supplier Address" := "Supplier's Address";
                         ToAddresses := 'Adewumi@toyotanigeria.com';
-                        CcAddresses := 'agbesua@toyotanigeria.com';
+                        CcAddresses := '';
                         BccAddresses := '';
 
                         UserSetup4.GET(USERID);
