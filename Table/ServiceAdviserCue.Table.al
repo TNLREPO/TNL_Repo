@@ -150,8 +150,6 @@ table 50129 "Service Adviser Cue"
         }
         field(28; Delivered; Integer)
         {
-            CalcFormula = Count("Customer Order HeaderX" WHERE(Stage = filter('Delivered')));
-            FieldClass = FlowField;
         }
         field(29; "Repeat Repair"; Integer)
         {
@@ -164,14 +162,9 @@ table 50129 "Service Adviser Cue"
         }
         field(31; "Awaiting DAD"; Integer)
         {
-            CalcFormula = Count("Customer Order HeaderX" WHERE(Stage = filter('Awaiting DAD'),
-                                                               Delivered = CONST(false)));
-            FieldClass = FlowField;
         }
         field(32; "Awaiting Estimate"; Integer)
         {
-            CalcFormula = Count("Customer Order HeaderX" WHERE(Stage = filter('Awaiting Estimate')));
-            FieldClass = FlowField;
         }
         field(33; "PSFU-Open Today"; Integer)
         {
@@ -181,8 +174,6 @@ table 50129 "Service Adviser Cue"
         }
         field(35; "Awaiting Delivery"; Integer)
         {
-            CalcFormula = Count("Customer Order HeaderX" WHERE(Stage = filter('Awaiting Delivery')));
-            FieldClass = FlowField;
         }
         field(36; "Customer Complaint List"; Integer)
         {
