@@ -3,7 +3,7 @@ page 80050 "Job Stoppage"
     CardPageID = "Customer Order Card";
     PageType = List;
     SourceTable = "Customer Order HeaderX";
-    SourceTableView = WHERE(Stage = filter('Awaiting Estimate'));
+    SourceTableView = WHERE(Stage = filter("Job Stoppage"));
     ApplicationArea = All;
 
     layout

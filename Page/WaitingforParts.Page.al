@@ -3,7 +3,7 @@ page 80035 "Waiting for Parts"
     CardPageID = "Customer Order Card";
     PageType = List;
     SourceTable = "Customer Order HeaderX";
-    SourceTableView = WHERE(Stage = filter('Waiting for Approval'));
+    SourceTableView = WHERE(Stage = filter('Waiting for parts'));
     ApplicationArea = All;
 
     layout

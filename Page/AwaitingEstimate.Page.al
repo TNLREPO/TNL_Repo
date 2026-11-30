@@ -3,7 +3,7 @@ page 80061 "Awaiting Estimate"
     CardPageID = "Customer Order Card";
     PageType = List;
     SourceTable = "Customer Order HeaderX";
-    SourceTableView = WHERE(Stage = filter('Awaiting DAD'));
+    SourceTableView = WHERE(Stage = filter("Awaiting Estimate"));
     ApplicationArea = All;
     layout
     {

@@ -3,7 +3,7 @@ page 80036 "Waiting for Sublet"
     CardPageID = "Customer Order Card";
     PageType = List;
     SourceTable = "Customer Order HeaderX";
-    SourceTableView = WHERE(Stage = filter('Waiting for Parts'));
+    SourceTableView = WHERE(Stage = filter("Waiting for Sublet"));
     ApplicationArea = All;
 
     layout
