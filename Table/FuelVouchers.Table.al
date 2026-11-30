@@ -74,7 +74,7 @@ table 50053 "Fuel Vouchers."
             end;
         }
         field(6; "Transaction Date"; Date)
-        {
+        {/* 
             trigger OnValidate()
 
             begin
@@ -82,11 +82,11 @@ table 50053 "Fuel Vouchers."
                 if "Transaction Date" <> Today then
                     Error('Transaction Date must be today (%1).', Today);
 
-            end;
+            end; */
         }
         field(7; "Qty Requested"; Decimal)
         {
-            trigger OnValidate()
+            /* trigger OnValidate()
             var
                 TotalIssuedThisWeek: Decimal;
                 AvailableQty: Decimal;
@@ -112,14 +112,14 @@ table 50053 "Fuel Vouchers."
                         TotalIssuedThisWeek,
                         AvailableQty,
                         "Qty requested");
-            end;
+            end; */
         }
         field(8; "Qty Approved"; Decimal)
         {
         }
         field(9; "Qty Issued"; Decimal)
         {
-            trigger OnValidate()
+            /* trigger OnValidate()
             begin
                 TestField("Qty Requested");
 
@@ -129,7 +129,7 @@ table 50053 "Fuel Vouchers."
                         StrSubstNo(
                             'must not be greater than Quantity Requested (%1)',
                             "Qty Requested"));
-            end;
+            end; */
         }
         field(10; "Issued By"; Code[20])
         {
@@ -167,7 +167,7 @@ table 50053 "Fuel Vouchers."
         }
         field(18; Issue; Boolean)
         {
-            trigger OnValidate()
+            /* trigger OnValidate()
             var
                 RecordUrl: Text;
                 SenderEmail: Text;
@@ -207,7 +207,7 @@ table 50053 "Fuel Vouchers."
                     "Issued DateTime" := CurrentDateTime;
 
                 end;
-            End;
+            End; */
         }
         field(19; "Staff Name"; Text[50])
         {
