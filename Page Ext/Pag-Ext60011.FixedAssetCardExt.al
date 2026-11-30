@@ -12,6 +12,14 @@ pageextension 60011 "Fixed Asset Card Ext" extends "Fixed Asset Card"
             {
                 ApplicationArea = All;
             }
+            field("Allocated Qty"; Rec."Allocated Qty")
+            {
+                ApplicationArea = All;
+            }
+            field("Item No."; Rec."Item No.")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 }

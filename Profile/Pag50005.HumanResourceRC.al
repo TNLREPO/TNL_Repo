@@ -11,8 +11,12 @@ page 50005 "HR RC"
             {
                 ApplicationArea = Basic, Suite;
             }
+            part("Staff Fuel Request Activities"; "Staff Fuel Request Activities")
+            {
+                ApplicationArea = Basic, Suite;
+            }
 
-           
+
             part("User Tasks Activities"; "User Tasks Activities")
             {
                 ApplicationArea = Suite;
@@ -224,7 +228,7 @@ page 50005 "HR RC"
                     RunObject = Page "Acutal Leave List";
                     ToolTip = 'Plan your annual leave.';
                 }
-                 action(TrainingList)
+                action(TrainingList)
                 {
                     ApplicationArea = BasicHR;
                     Caption = 'Training Courses';
@@ -394,7 +398,7 @@ page 50005 "HR RC"
                     RunObject = Page Holidays;
                     ToolTip = 'Plan annual holidays.';
                 }
-               
+
 
 
             }

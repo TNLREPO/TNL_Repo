@@ -265,7 +265,7 @@ table 70034 "Customer Order HeaderX"
                 END;
 
 
-                
+
             end;
         }
         field(25; "Contact Telephone No."; Text[15])
@@ -1303,6 +1303,27 @@ table 70034 "Customer Order HeaderX"
                 TESTFIELD("Time Delivered");
 
                 IF NOT "DADs Only" THEN BEGIN
+                    /*  ServiceAppointments.INIT;
+                     ServiceAppointments.VALIDATE("Service Item", "Vehicle Registration No.");
+                     //  ServiceAppointments.VALIDATE("Operation Code","Next Operation Code");
+                     ServiceAppointments.VALIDATE("Service Due Date", CALCDATE('90D', TODAY));
+                     ServiceAppointments."Next Call Date" := CALCDATE('-10D', ServiceAppointments."Service Due Date");
+                     ServiceAppointments."Call Type" := ServiceAppointments."Call Type"::"Maintenance Reminder";
+                     ServiceAppointments."Customer's Requests" := ServiceAppointments."Customer's Requests"::Appointment;
+                     ServiceAppointments."COF No." := "No.";
+                     ServiceAppointments."Walk-In" := FALSE;
+                     ServiceAppointments.Maintenance := TRUE;
+                     ServiceAppointments.INSERT(TRUE); */
+                    Register4PSF;
+                    //MESSAGE('Next appointment has been scheduled!');
+
+                    "Actual Delivery Date" := TODAY;
+
+                    IF Delivered = TRUE THEN
+                        Stage := Stage::Delivered;
+                END;
+                if Maintenance then begin
+
                     ServiceAppointments.INIT;
                     ServiceAppointments.VALIDATE("Service Item", "Vehicle Registration No.");
                     //  ServiceAppointments.VALIDATE("Operation Code","Next Operation Code");
@@ -1314,20 +1335,20 @@ table 70034 "Customer Order HeaderX"
                     ServiceAppointments."Walk-In" := FALSE;
                     ServiceAppointments.Maintenance := TRUE;
                     ServiceAppointments.INSERT(TRUE);
-                    Register4PSF;
                     MESSAGE('Next appointment has been scheduled!');
 
-                    "Actual Delivery Date" := TODAY;
+
 
                     IF Delivered = TRUE THEN
-                        Stage := Stage::"Job Stoppage";
+                        Stage := Stage::"Delivered";
                 END;
 
+                // skip PSFU 
                 IF "DADs Only" THEN BEGIN
                     "Actual Delivery Date" := TODAY;
 
                     IF Delivered = TRUE THEN
-                        Stage := Stage::"Job Stoppage";
+                        Stage := Stage::Delivered;
                 END;
             end;
         }
