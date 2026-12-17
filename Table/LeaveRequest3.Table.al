@@ -436,7 +436,11 @@ table 70009 "Leave Request3"
                                 UserSetup2.GET(USERID);
                                 SenderName := UserSetup2.Initials;
                                 SenderAddress := UserSetup2."E-Mail";
-                                CCAddresses := 'henry@toyotanigeria.com';
+                                Clear(CCAddresses);
+
+                                IF EmpRec.GET("Employee No.") THEN
+                                    IF EmpRec."Global Dimension 2 Code" = '120ISOLO' THEN
+                                        CCAddresses := 'henry@toyotanigeria.com';
 
                                 CreateEmailBody(Addressee, "Request No.", "Employee No.", "Leave Category", "Actual Start Date", "Actual End Date", "Actual Duration");
                                 SendEmail(ToAddresses, subject, EmailBody, CCAddresses, BccAddresses);
