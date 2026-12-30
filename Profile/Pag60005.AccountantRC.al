@@ -90,7 +90,7 @@ page 60005 "Accountant RC"
                     ApplicationArea = Basic, Suite;
                     Caption = '&G/L Trial Balance';
                     Image = "Report";
-                   // RunObject = Report "Trial Balance";
+                    // RunObject = Report "Trial Balance";
                     ToolTip = 'View, print, or send a report that shows the balances for the general ledger accounts, including the debits and credits. You can use this report to ensure accurate accounting practices.';
                 }
                 action("&Bank Detail Trial Balance")
@@ -268,6 +268,14 @@ page 60005 "Accountant RC"
                     RunObject = Report EFCC2;
                     ToolTip = 'View EFCC Report.';
                 }
+                action("EFCC Updated Report")
+                {
+                    ApplicationArea = BasicEU;
+                    Caption = 'EFCC Updated Report';
+                    Image = "Report";
+                    RunObject = Report EFCC3;
+                    ToolTip = 'View EFCC Report.';
+                }
                 action("CustomerItemSales")
                 {
                     ApplicationArea = BasicEU;
@@ -403,7 +411,7 @@ page 60005 "Accountant RC"
                     RunObject = Report "Monthly Payslip Others";
                     Image = "Report";
                     ToolTip = 'View or print monthly payslips for other employees.';
-                   
+
                 }
 
             }
@@ -2286,7 +2294,7 @@ page 60005 "Accountant RC"
                         ToolTip = 'View a report that shows your company''s changes in retained earnings for a specified period by reconciling the beginning and ending retained earnings for the period, using information such as net income from the other financial statements.';
                     }
                 }
-                
+
                 action("Run Consolidation")
                 {
                     ApplicationArea = Suite;
